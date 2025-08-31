@@ -1,0 +1,56 @@
+{
+  "env": {
+    "browser": true, // ✅ For frontend/React/Vanilla JS
+    "node": true,    // ✅ For backend/Node.js/Express
+    "es2021": true   // ✅ Modern JS features
+  },
+
+  "parserOptions": {
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+  },
+
+  "extends": [
+    "google", // ✅ Google Style Guide
+    "plugin:prettier/recommended" // ✅ Prettier integration
+  ],
+
+  "plugins": [
+    // "react",             // 👈 Uncomment if using React
+    // "@typescript-eslint",// 👈 Uncomment if using TypeScript
+    // "node"               // 👈 Uncomment if using Node.js/Express
+  ],
+
+  "rules": {
+    "quotes": ["error", "double"], // ✅ Force double quotes
+    "semi": ["error", "always"],   // ✅ Force semicolons
+
+    "prettier/prettier": [
+      "error",
+      {
+        "semi": true,
+        "singleQuote": false,
+        "printWidth": 80,
+        "tabWidth": 2,
+        "trailingComma": "es5"
+      }
+    ]
+
+    /* ========= React Rules ========= */
+    // "react/react-in-jsx-scope": "off",
+    // "react/prop-types": "off",
+    // "react/jsx-uses-vars": "error",
+
+    /* ========= TypeScript Rules ========= */
+    // "@typescript-eslint/no-unused-vars": ["error"],
+    // "@typescript-eslint/explicit-function-return-type": "off",
+
+    /* ========= Node/Express Rules ========= */
+    // "node/no-unsupported-features/es-syntax": "off",
+    // "node/no-missing-import": "off"
+  },
+
+  "settings": {
+    // "react": { "version": "detect" } // 👈 Uncomment for React
+  }
+}

@@ -4,10 +4,10 @@ This setup works for **all types of JavaScript/TypeScript projects**:
 ✅ Vanilla JavaScript  
 ✅ React  
 ✅ TypeScript  
-✅ Node.js / Express  
+✅ Node.js / Express
 
 It follows **Google’s JavaScript Style Guide** with **Prettier** for formatting.  
-Every section is commented — just **uncomment what you need** depending on the project.  
+Every section is commented — just **uncomment what you need** depending on the project.
 
 ---
 
@@ -22,22 +22,23 @@ pnpm add -D eslint prettier eslint-config-prettier eslint-plugin-prettier eslint
 ## ⚙️ Configuration
 
 ### 1. `.eslintrc.json`
+
 ```jsonc
 {
   "env": {
     "browser": true, // ✅ For frontend/React/Vanilla JS
-    "node": true,    // ✅ For backend/Node.js/Express
-    "es2021": true   // ✅ Modern JS features
+    "node": true, // ✅ For backend/Node.js/Express
+    "es2021": true, // ✅ Modern JS features
   },
 
   "parserOptions": {
     "ecmaVersion": "latest",
-    "sourceType": "module"
+    "sourceType": "module",
   },
 
   "extends": [
     "google", // ✅ Google Style Guide
-    "plugin:prettier/recommended" // ✅ Prettier integration
+    "plugin:prettier/recommended", // ✅ Prettier integration
   ],
 
   "plugins": [
@@ -48,7 +49,7 @@ pnpm add -D eslint prettier eslint-config-prettier eslint-plugin-prettier eslint
 
   "rules": {
     "quotes": ["error", "double"], // ✅ Force double quotes
-    "semi": ["error", "always"],   // ✅ Force semicolons
+    "semi": ["error", "always"], // ✅ Force semicolons
 
     "prettier/prettier": [
       "error",
@@ -57,9 +58,9 @@ pnpm add -D eslint prettier eslint-config-prettier eslint-plugin-prettier eslint
         "singleQuote": false,
         "printWidth": 80,
         "tabWidth": 2,
-        "trailingComma": "es5"
-      }
-    ]
+        "trailingComma": "es5",
+      },
+    ],
 
     /* ========= React Rules ========= */
     // "react/react-in-jsx-scope": "off",
@@ -77,13 +78,14 @@ pnpm add -D eslint prettier eslint-config-prettier eslint-plugin-prettier eslint
 
   "settings": {
     // "react": { "version": "detect" } // 👈 Uncomment for React
-  }
+  },
 }
 ```
 
 ---
 
 ### 2. `.prettierrc.json`
+
 ```json
 {
   "semi": true,
@@ -97,6 +99,7 @@ pnpm add -D eslint prettier eslint-config-prettier eslint-plugin-prettier eslint
 ---
 
 ### 3. `.eslintignore`
+
 ```
 node_modules
 dist
@@ -106,6 +109,7 @@ build
 ---
 
 ### 4. `.prettierignore`
+
 ```
 node_modules
 dist
@@ -114,7 +118,72 @@ build
 
 ---
 
-### 5. `package.json` Scripts
+### 5. `.gitignore`
+
+```
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Dependency directories
+node_modules/
+jspm_packages/
+
+# Build outputs
+dist/
+build/
+.cache/
+.next/
+out/
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# IDEs & Editors
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Coverage & testing
+coverage/
+*.lcov
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Optional: Lock files (if you don’t want them in repo)
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+
+```
+
+---
+
+### 6. `package.json` Scripts
+
 ```jsonc
 "scripts": {
   "lint": "eslint .",          // Run ESLint check
@@ -128,16 +197,19 @@ build
 ## 🔧 Usage
 
 - **Check linting**
+
 ```bash
 pnpm lint
 ```
 
 - **Fix linting automatically**
+
 ```bash
 pnpm lint:fix
 ```
 
 - **Format code with Prettier**
+
 ```bash
 pnpm format
 ```
@@ -146,11 +218,11 @@ pnpm format
 
 ## 📌 Which parts to use?
 
-- **Vanilla JS project** → Keep only `google` + `prettier`  
-- **React project** → Uncomment React plugins & rules  
-- **TypeScript project** → Uncomment TypeScript parser & rules  
-- **Node/Express project** → Uncomment Node plugin & rules  
+- **Vanilla JS project** → Keep only `google` + `prettier`
+- **React project** → Uncomment React plugins & rules
+- **TypeScript project** → Uncomment TypeScript parser & rules
+- **Node/Express project** → Uncomment Node plugin & rules
 
 ---
 
-✅ Now you have a **single ESLint + Prettier setup** you can use in any project.  
+✅ Now you have a **single ESLint + Prettier setup** you can use in any project.
